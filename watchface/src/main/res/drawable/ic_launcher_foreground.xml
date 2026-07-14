@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 108x108 adaptive-icon foreground。中央に配置される安全領域(約66dp)内にリングを描く。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 外周リング -->
+    <path
+        android:strokeColor="#4dd0e1"
+        android:strokeWidth="4"
+        android:fillColor="#00000000"
+        android:pathData="M54,32 a22,22 0 1,1 -0.01,0" />
+
+    <!-- 中央のドット -->
+    <path
+        android:fillColor="#7b5cff"
+        android:pathData="M54,50 a4,4 0 1,1 -0.01,0" />
+</vector>
