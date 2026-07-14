@@ -3,7 +3,8 @@
   Countdown watch face (Watch Face Format / WFF).
   Target: 2045/12/21 24:00 JST == 2045-12-22 00:00:00 JST == 2045-12-21T15:00:00Z
   Epoch(ms): 2397481200000
-  純粋な宣言的定義（コードなし）。残り総時間（時間単位）と MM:SS を [UTC_TIMESTAMP] から算出する。
+  純粋な宣言的定義（コードなし）。現在の日付・時刻をメインに表示し、
+  2045/12/21 24:00 までの残り総時間（時間単位）を小さく併記する。
 -->
 <WatchFace width="450" height="450" clipShape="CIRCLE">
 
@@ -27,38 +28,38 @@
             </Ellipse>
         </PartDraw>
 
-        <!-- 目標日 -->
-        <PartText x="25" y="104" width="400" height="40">
+        <!-- 日付（年.月.日 + 曜日） -->
+        <PartText x="25" y="98" width="400" height="40">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="30" weight="NORMAL" color="#ff7a8099">
-                    <Template>2045.12.21</Template>
+                <Font family="SYNC_TO_DEVICE" size="30" weight="NORMAL" color="#ff9aa0b3">
+                    <Template>%04d.%02d.%02d %s<Parameter expression="[YEAR]" /><Parameter expression="[MONTH]" /><Parameter expression="[DAY]" /><Parameter expression="[DAY_OF_WEEK_S]" /></Template>
                 </Font>
             </Text>
         </PartText>
 
-        <!-- 残り総時間（時間単位・大） -->
+        <!-- 現在時刻（大）HH:MM -->
         <PartText x="10" y="150" width="430" height="130">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="100" weight="BOLD" color="#ffffffff">
-                    <Template>%d<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 3600000)" /></Template>
+                <Font family="SYNC_TO_DEVICE" size="118" weight="BOLD" color="#ffffffff">
+                    <Template>%02d:%02d<Parameter expression="[HOUR_0_23]" /><Parameter expression="[MINUTE]" /></Template>
                 </Font>
             </Text>
         </PartText>
 
-        <!-- ラベル -->
-        <PartText x="25" y="286" width="400" height="36">
+        <!-- カウントダウン ラベル（小） -->
+        <PartText x="25" y="300" width="400" height="24">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="26" weight="NORMAL" color="#ff4dd0e1">
-                    <Template>HOURS</Template>
+                <Font family="SYNC_TO_DEVICE" size="18" weight="NORMAL" color="#ff6b7180">
+                    <Template>COUNTDOWN TO 2045.12.21</Template>
                 </Font>
             </Text>
         </PartText>
 
-        <!-- 残り MM:SS（時間内の分・秒） -->
-        <PartText x="25" y="322" width="400" height="70">
+        <!-- カウントダウン 値（小・残り総時間） -->
+        <PartText x="25" y="324" width="400" height="40">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="58" weight="NORMAL" color="#ffdfe4f5">
-                    <Template>%02d:%02d<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 60000) % 60" /><Parameter expression="(floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 1000) % 60) + (0 * [SECOND])" /></Template>
+                <Font family="SYNC_TO_DEVICE" size="30" weight="NORMAL" color="#ff4dd0e1">
+                    <Template>%d h<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 3600000)" /></Template>
                 </Font>
             </Text>
         </PartText>
