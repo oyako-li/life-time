@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Watch Face Format のメタデータ宣言。Preview は必須要素。
+  https://developer.android.com/training/wearables/wff/setup#declare-metadata
+-->
+<WatchFaceInfo>
+    <Preview value="@drawable/preview" />
+</WatchFaceInfo>
