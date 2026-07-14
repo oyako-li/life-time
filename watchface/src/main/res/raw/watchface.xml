@@ -3,7 +3,7 @@
   Countdown watch face (Watch Face Format / WFF).
   Target: 2045/12/21 24:00 JST == 2045-12-22 00:00:00 JST == 2045-12-21T15:00:00Z
   Epoch(ms): 2397481200000
-  純粋な宣言的定義（コードなし）。残り日数と HH:MM:SS を [UTC_TIMESTAMP] から算出する。
+  純粋な宣言的定義（コードなし）。残り総時間（時間単位）と MM:SS を [UTC_TIMESTAMP] から算出する。
 -->
 <WatchFace width="450" height="450" clipShape="CIRCLE">
 
@@ -36,11 +36,11 @@
             </Text>
         </PartText>
 
-        <!-- 残り日数（大） -->
-        <PartText x="10" y="138" width="430" height="150">
+        <!-- 残り総時間（時間単位・大） -->
+        <PartText x="10" y="150" width="430" height="130">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="140" weight="BOLD" color="#ffffffff">
-                    <Template>%d<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 86400000)" /></Template>
+                <Font family="SYNC_TO_DEVICE" size="100" weight="BOLD" color="#ffffffff">
+                    <Template>%d<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 3600000)" /></Template>
                 </Font>
             </Text>
         </PartText>
@@ -49,16 +49,16 @@
         <PartText x="25" y="286" width="400" height="36">
             <Text align="CENTER">
                 <Font family="SYNC_TO_DEVICE" size="26" weight="NORMAL" color="#ff4dd0e1">
-                    <Template>DAYS</Template>
+                    <Template>HOURS</Template>
                 </Font>
             </Text>
         </PartText>
 
-        <!-- 残り HH:MM:SS -->
+        <!-- 残り MM:SS（時間内の分・秒） -->
         <PartText x="25" y="322" width="400" height="70">
             <Text align="CENTER">
                 <Font family="SYNC_TO_DEVICE" size="58" weight="NORMAL" color="#ffdfe4f5">
-                    <Template>%02d:%02d:%02d<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 3600000) % 24" /><Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 60000) % 60" /><Parameter expression="(floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 1000) % 60) + (0 * [SECOND])" /></Template>
+                    <Template>%02d:%02d<Parameter expression="floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 60000) % 60" /><Parameter expression="(floor(clamp(2397481200000 - [UTC_TIMESTAMP], 0, 999999999999999) / 1000) % 60) + (0 * [SECOND])" /></Template>
                 </Font>
             </Text>
         </PartText>
